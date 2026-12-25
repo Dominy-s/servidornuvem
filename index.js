@@ -13,11 +13,11 @@ var left = 0;
 var right = 0;
 var garra = 0;
 
-//usa o express para monitorar a porta 8080 e capturar os requests feitos pelo POST
+// recebe pelo POST os comandos enviados pela página web
 app.post("/", jsonParser, function (req, res) {
   res.writeHead(200, { "Content-Type": "application/json", mode: "cors" });
 
-  //armazena o valor recebido pela rede na variável bit
+  // armazena os comandos recebidos
   up = req.body.up;
   down = req.body.down;
   left = req.body.left;
@@ -27,7 +27,8 @@ app.post("/", jsonParser, function (req, res) {
   res.end();
 });
 
-app.get("/", jsonParser, function (req, res) {
+// devolve os últimos comandos para o cliente local (Python), que repassa ao CLP
+app.get("/", function (req, res) {
   res.writeHead(200, { "Content-Type": "application/json", mode: "cors" });
   res.write(
     JSON.stringify({
@@ -41,4 +42,6 @@ app.get("/", jsonParser, function (req, res) {
   res.end();
 });
 
-app.listen(3000);
+// o serviço de hospedagem define a porta pela variável PORT; localmente usa 3000
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log(`Servidor rodando na porta ${PORT}`));
